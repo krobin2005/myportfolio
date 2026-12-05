@@ -10,7 +10,7 @@ The site is hand-coded in HTML, CSS, and vanilla JavaScript and hosted with GitH
 
 - **About:** who I am and what pulls me between computing and the mind
 - **Experience:** Strayline, AI research in the Castro Lab, the Bates Investment Club, and the BMA solar energy proposal
-- **Projects:** two featured projects, **Strayline** (an AI detector for unseen network attacks, in progress) and **AI for Smell** (a software-run research lab that predicts odor from molecular structure), plus Scent to Art (a prize-winning hackathon project), Growing Neural Networks with Evolution (NEAT, DCS340 Project II), the Ski Racing-Line Optimizer (DCS340 Project III with Liam Baron), DNA transcription and translation, and this site. Each one opens its own page.
+- **Projects:** two featured projects, **Strayline** (an AI detector for unseen network attacks, in progress) and **AI for Smell** (a software-run research lab that predicts odor from molecular structure), plus Growing Neural Networks with Evolution (NEAT, DCS340 Project II), the Ski Racing-Line Optimizer (DCS340 Project III with Liam Baron), and this site. Each one opens its own page.
 - **Learning Log:** my DCS340 work, from the optimization module to Project III (the ski racing-line optimizer), with links to the Colab notebooks and code
 - **Resume:** a public copy of my resume (`Kyle_Robin_Resume.pdf`)
 - **Athletics:** D1 skiing at Bates and international FIS racing
