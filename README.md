@@ -35,7 +35,7 @@ The Python files were exported from Google Colab. Each one lists its original no
 
 ## DCS340 Project III: Ski Racing-Line Optimizer
 
-`dcs340/project3-ski-racing/` holds our project proposal. The code lives in its own repo, **[ski-racing-line-optimizer](https://github.com/krobin2005/ski-racing-line-optimizer)**, built with Liam Baron.
+`dcs340/project3-ski-racing/` holds the full project, built with Liam Baron: the simulator and optimizer code (`skiopt/`), tests, configs, the Gran Risa terrain and race data, every result report and figure (`docs/reports/`), the full report (`docs/REPORT.md`), the walkthrough notebook (`notebooks/walkthrough.ipynb`), team roles and GenAI disclosure (`docs/TEAM.md`), the proposal, and the 3D race video (`docs/media/gran_risa_race.mp4`). Start with its [README](dcs340/project3-ski-racing/README.md). It is a copy of our working repo, `krobin2005/ski-racing-line-optimizer`, which is private.
 
 ## Repo structure
 
@@ -48,7 +48,7 @@ myportfolio/
 ├── images/        # photos used on the site
 ├── scent-to-art/  # Bowdoin–Bates–Colby Hackathon project
 ├── dcs109/        # DNA transcription & translation final project
-├── dcs340/        # optimization module and Project II (NEAT) code and notebooks
+├── dcs340/        # optimization module, Project II (NEAT) and Project III (ski racing-line optimizer)
 └── .github/       # GitHub Actions workflow for Project II
 ```
 

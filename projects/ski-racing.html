@@ -38,8 +38,8 @@
 
     <div class="pp-meta reveal">
       <div><span>Role</span>Co-builder with Liam Baron</div>
-      <div><span>When</span>Oct 2026 &ndash; Present</div>
-      <div><span>Tools</span>Python, JAX, evosax</div>
+      <div><span>When</span>Oct &ndash; Dec 2026</div>
+      <div><span>Tools</span>Python, JAX, evosax, PyVista</div>
     </div>
 
     <img src="../images/racing.jpg" alt="Kyle racing for Bates" class="pp-hero-img reveal" />
@@ -55,17 +55,79 @@
     </section>
 
     <section class="pp-section reveal">
-      <h2>Where it stands</h2>
-      <p>The project is complete. CMA-ES found a line about a second and a half faster than the fastest real first run, and we made a race video where every algorithm's best line races head to head. The repo has the full report, a walkthrough notebook for new readers, and our team roles and GenAI disclosure.</p>
+      <h2>Watch the race</h2>
+      <p>Every algorithm's best line races head to head down the 3D Gran Risa, filmed like a World Cup broadcast. They all start together, so the gap between two skiers on screen is their real time gap. The white "Schwarz pace" skier runs at the pace of Marco Schwarz's real winning first run (76.00&nbsp;s).</p>
+      <figure class="pp-figure">
+        <video controls preload="none" poster="../dcs340/project3-ski-racing/docs/media/gran_risa_race_poster.png" style="width:100%;border-radius:var(--radius);border:1px solid var(--border);background:#000;">
+          <source src="../dcs340/project3-ski-racing/docs/media/gran_risa_race.mp4" type="video/mp4" />
+          Your browser can't play this video. <a href="../dcs340/project3-ski-racing/docs/media/gran_risa_race.mp4">Download it here</a>.
+        </video>
+        <figcaption>The race video (1080p, 1.5 min). Live standings, the leader's speed, G-force and edge angle, a course map, and Schwarz's real split times.</figcaption>
+      </figure>
+      <figure class="pp-figure">
+        <img src="../images/ski-race-chase.jpg" alt="Chase camera: CMA-ES, the hybrid and the genetic algorithm lead into a blue gate" loading="lazy" />
+        <figcaption>Chase camera at 41 s: CMA-ES leads, with the CMA-ES &rarr; Adam hybrid and our genetic algorithm right behind.</figcaption>
+      </figure>
+      <figure class="pp-figure">
+        <img src="../images/ski-race-results.jpg" alt="Results board: simulated lines ranked against the real top 5 of 21 December 2025" loading="lazy" />
+        <figcaption>The finish: simulated lines ranked against the real top 5 from 21 December 2025.</figcaption>
+      </figure>
+    </section>
+
+    <section class="pp-section reveal">
+      <h2>What we found</h2>
+      <ul class="pp-list">
+        <li><strong>Evolution won.</strong> CMA-ES found a line that runs 74.5&nbsp;s, about 1.5&nbsp;s faster than the fastest real first run (76.00&nbsp;s). Our own genetic algorithm ran 74.8&nbsp;s. Gradient descent (Adam) ran 77.4&nbsp;s and never got within 1% of the best line.</li>
+        <li><strong>Evolution beat the grid.</strong> CMA-ES, the hybrid and the GA all beat a dynamic-programming grid search (75.9&nbsp;s), because they can place a turn between the grid points.</li>
+        <li><strong>How you describe the line matters more than the optimizer.</strong> Describing it as arcs between gates instead of a spline made every method 17&ndash;30&nbsp;s faster.</li>
+        <li><strong>Gradient descent mostly lost because of its loss function.</strong> When we fixed two biased penalty terms, Adam came within 0.1&nbsp;s of CMA-ES, but took about 20&times; longer.</li>
+      </ul>
+      <p>All results are 10 seeds per method (220 runs in total), compared with Mann&ndash;Whitney tests.</p>
+      <figure class="pp-figure">
+        <img src="../dcs340/project3-ski-racing/docs/reports/final_gran_risa/line_on_map_cmaes.png" alt="CMA-ES's best line on the Gran Risa, coloured by speed" loading="lazy" />
+        <figcaption>CMA-ES's best line on the real Gran Risa terrain, coloured by speed.</figcaption>
+      </figure>
+      <figure class="pp-figure">
+        <img src="../dcs340/project3-ski-racing/docs/reports/final_gran_risa/convergence.png" alt="Convergence of each optimizer on the Gran Risa" loading="lazy" />
+        <figcaption>How fast each method closes in on the best line, at the same computing budget.</figcaption>
+      </figure>
+      <figure class="pp-figure">
+        <img src="../dcs340/project3-ski-racing/docs/reports/final_gran_risa/split_times.png" alt="Split times of the simulated lines against the real race" loading="lazy" />
+        <figcaption>Split times down the course, simulated lines vs. the real race.</figcaption>
+      </figure>
+    </section>
+
+    <section class="pp-section reveal">
+      <h2>How it was built</h2>
+      <p>We built it in three stages. First a simple skier on a flat tilted slope (2D), to build and test the physics, the FIS course rules, the crash model and every optimizer. Then the real Gran Risa in 3D, from a 2.5&nbsp;m elevation model, with a 52-gate course set like the 21&nbsp;December 2025 race and the model calibrated to the real result. Last, the race video.</p>
+      <p>Each line is scored like a real run: the expected score is the chance of finishing times the run time, plus the chance of crashing out times a DNF penalty. Evolution can work on that true score directly. Gradient descent needs a smoothed version of it.</p>
+      <figure class="pp-figure">
+        <img src="../dcs340/project3-ski-racing/docs/reports/gran_risa_terrain/map.png" alt="Map of the Gran Risa terrain and course" loading="lazy" />
+        <figcaption>The Gran Risa terrain and course set.</figcaption>
+      </figure>
+    </section>
+
+    <section class="pp-section reveal">
+      <h2>Explore the project</h2>
+      <p>The full project, code, data, results, figures and video, is in this portfolio's repo under <code>dcs340/project3-ski-racing/</code>.</p>
+      <ul class="pp-list">
+        <li><a href="https://github.com/krobin2005/myportfolio/blob/main/dcs340/project3-ski-racing/README.md" target="_blank" rel="noopener"><strong>README</strong></a>: start here, with the code map and how to run it.</li>
+        <li><a href="https://github.com/krobin2005/myportfolio/blob/main/dcs340/project3-ski-racing/notebooks/walkthrough.ipynb" target="_blank" rel="noopener"><strong>Walkthrough notebook</strong></a>: a guided tour for someone who hasn't taken evolutionary computing.</li>
+        <li><a href="https://github.com/krobin2005/myportfolio/blob/main/dcs340/project3-ski-racing/docs/REPORT.md" target="_blank" rel="noopener"><strong>Full report</strong></a>: methods, results, tests and ablations.</li>
+        <li><a href="https://github.com/krobin2005/myportfolio/tree/main/dcs340/project3-ski-racing/docs/reports" target="_blank" rel="noopener"><strong>Result reports and figures</strong></a>: the 2D courses, the Gran Risa, sensitivity studies and ablations.</li>
+        <li><a href="https://github.com/krobin2005/myportfolio/tree/main/dcs340/project3-ski-racing/skiopt" target="_blank" rel="noopener"><strong>Source code</strong></a> (<code>skiopt/</code>) and <a href="https://github.com/krobin2005/myportfolio/tree/main/dcs340/project3-ski-racing/tests" target="_blank" rel="noopener">tests</a>.</li>
+        <li><a href="https://github.com/krobin2005/myportfolio/blob/main/dcs340/project3-ski-racing/docs/TEAM.md" target="_blank" rel="noopener"><strong>Team roles and GenAI disclosure</strong></a>.</li>
+        <li><a href="https://github.com/krobin2005/myportfolio/blob/main/dcs340/project3-ski-racing/proposal.md" target="_blank" rel="noopener"><strong>Project proposal</strong></a>.</li>
+      </ul>
       <p>Liam and I did the whole project together, every session and every prompt. Liam led the physics of the simulator, and I brought the ski-racing side.</p>
       <div class="pp-cta">
-        <a href="https://github.com/krobin2005/ski-racing-line-optimizer" class="btn btn-primary" target="_blank" rel="noopener">View the repo &nearr;</a>
-        <a href="https://github.com/krobin2005/myportfolio/blob/main/dcs340/project3-ski-racing/proposal.md" class="btn btn-ghost" target="_blank" rel="noopener">Read the proposal &nearr;</a>
+        <a href="https://github.com/krobin2005/myportfolio/tree/main/dcs340/project3-ski-racing" class="btn btn-primary" target="_blank" rel="noopener">View the project files &nearr;</a>
+        <a href="../dcs340/project3-ski-racing/docs/media/gran_risa_race.mp4" class="btn btn-ghost" target="_blank" rel="noopener">Download the race video &nearr;</a>
       </div>
     </section>
 
     <section class="pp-section reveal">
-      <p><em>GenAI disclosure: the text on this page was drafted with Claude, based on our project proposal.</em></p>
+      <p><em>GenAI disclosure: the text on this page was drafted with Claude, based on our project proposal, README and report.</em></p>
     </section>
 
     <a href="dna.html" class="pp-next reveal">
