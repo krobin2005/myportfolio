@@ -109,6 +109,6 @@ Results go to `results/<experiment>/<method>/seed_<n>/` (git-ignored): `manifest
 | Ablation: sharp (unbiased) gate penalty for the gradient methods | Sharp penalty done (REPORT.md §6: removes the bias, Adam 1.6–1.9 s faster on the Gran Risa but clips gates by mm–cm); 5 cm margin done: all runs clean, Adam's gap to CMA-ES halves on the Gran Risa and DP → Adam beats DP (75.57 vs 75.94 s); with the margin Adam ties CMA-ES on the trap course (52.07 vs 52.05); with a sharp 3D edge-angle wall too, Adam reaches 74.88 s on the Gran Risa (CMA-ES 74.80) — REPORT.md §6 |
 | **Stage 3: race simulation on the 3D Gran Risa** (broadcast cameras, head-to-head ghosts, live telemetry, Schwarz's splits, results vs. the real top 5) | **Done** (Nov 7): [video](docs/media/gran_risa_race.mp4), `skiopt/analysis/race_video.py` |
 | Walkthrough notebook for a non-specialist reader | **Done** (Nov 7): [notebooks/walkthrough.ipynb](notebooks/walkthrough.ipynb) |
-| Team roles and GenAI disclosure | Draft with TODOs for Kyle and Liam: [docs/TEAM.md](docs/TEAM.md) |
+| Team roles and GenAI disclosure | Done: [docs/TEAM.md](docs/TEAM.md) |
 | Report reframed around the Gran Risa | To do, target Nov 30 |
 | Neural controller | Stretch (cut first, see the roadmap) |
